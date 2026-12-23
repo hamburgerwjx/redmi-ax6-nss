@@ -3,5 +3,4 @@ packages 1b1c520da8b5249c6c902e42bf6685c21c5e4d55 https://github.com/immortalwrt
 luci 5ee584a3bab1e8766c1adc9e0aae260ee766584d https://github.com/immortalwrt/luci.git
 routing e6ce3af430da766998bcc8c4f6126e2892f60743 https://github.com/openwrt/routing.git
 telephony 06feffc2c154993f555b43756ef7db6dd7e58225 https://github.com/openwrt/telephony.git
-video dcc17f1e849233246aac8f3233e0a2e04213f993 https://github.com/openwrt/video.git
 nikki 2f47af550bc2562f103b4966f494e456b0e0b931 https://github.com/nikkinikki-org/OpenWrt-nikki.git

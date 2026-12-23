@@ -30,6 +30,10 @@ while read -r name rev url; do
   test "$(git -C "feeds/$name" rev-parse HEAD)" = "$rev"
 done < "$root/sources.lock"
 ./scripts/feeds install -a
+# The mutually exclusive Mihomo variants create a Kconfig cycle on this branch.
+if [[ -L package/feeds/nikki/mihomo-alpha ]]; then
+  unlink package/feeds/nikki/mihomo-alpha
+fi
 cp "$root/ax6.config" .config
 if [[ $profile == all ]]; then
   echo CONFIG_ALL_KMODS=y >> .config
