@@ -5,7 +5,7 @@ import sys
 required = """
 apk-openssl openwrt-keyring dnsmasq-full ip-full firewall4
 kmod-qca-nss-drv kmod-qca-nss-ecm kmod-qca-nss-dp kmod-qca-ssdk nss-firmware
-kmod-qca-nss-drv-bridge-mgr kmod-qca-nss-drv-pppoe kmod-qca-nss-drv-vlan-mgr
+kmod-tls kmod-bonding kmod-qca-nss-drv-bridge-mgr kmod-qca-nss-drv-pppoe kmod-qca-nss-drv-vlan-mgr
 kmod-ath11k-ahb ath11k-firmware-ipq8074-ddwrt ipq-wifi-redmi_ax6 uboot-envtools
 nikki luci-app-nikki mihomo-meta yq kmod-inet-diag kmod-nft-socket kmod-nft-tproxy
 kmod-tun kmod-dummy kmod-wireguard wireguard-tools luci-proto-wireguard
@@ -31,6 +31,9 @@ def validate(config, profile):
     forbidden.update(["CONFIG_KERNEL_WERROR=y", "CONFIG_TARGET_MULTI_PROFILE=y",
                       "CONFIG_TARGET_qualcommax_ipq807x_DEVICE_redmi_ax6=y"])
     if wanted - lines or forbidden & lines:
+        for item in sorted(wanted - lines):
+            name = item.split("=")[0]
+            print("Resolved:", next((s for s in lines if s.startswith(name+"=")), name+" disabled"))
         raise SystemExit(f"Missing: {sorted(wanted-lines)}. Forbidden: {sorted(forbidden&lines)}")
     for flag in ("y", "m"):
         print(f"kmod packages ({flag}):", sum(line.startswith("CONFIG_PACKAGE_kmod-")
