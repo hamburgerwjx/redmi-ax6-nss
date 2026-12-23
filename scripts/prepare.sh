@@ -3,7 +3,7 @@ set -euo pipefail
 export LC_ALL=C
 cd "$(dirname "$0")/.."
 root=$PWD
-profile=${1:-all}
+profile=${1:-selected}
 case "$profile" in all|selected) ;; *) exit 2;; esac
 mkdir -p work/logs
 if [[ -e work/tree ]]; then
