@@ -1,4 +1,5 @@
 name: Build Redmi AX6 NSS
+run-name: ${{ inputs.configure_only && 'Validate Config' || 'Build Firmware' }} · ${{ inputs.modules == 'all' && 'All' || 'Selected' }}
 on:
   workflow_dispatch:
     inputs:
