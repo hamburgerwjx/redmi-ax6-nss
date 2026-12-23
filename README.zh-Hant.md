@@ -9,7 +9,7 @@
 ## 編譯與自訂
 
 1. Fork 後啟用 Actions，選擇 **Build Redmi AX6 NSS → Run workflow**。勾選 configure only 可先預覽最終配置。
-2. `all` 嘗試編譯所有符合依賴的核心模組，`selected` 只額外編譯選定模組。實際產物以套件清單為準。只有勾選 release 才會從 main 發佈預覽版。公開倉庫的日誌和產物均可公開讀取。
+2. `all` 嘗試編譯符合依賴的核心模組，排除其他無線網卡的選用驅動。編譯前會確認有相容性問題的 ath10k SDIO 已停用且 ath11k NSS 仍啟用，`selected` 只額外編譯選定模組。實際產物以套件清單為準。只有勾選 release 才會從 main 發佈預覽版。公開倉庫的日誌和產物均可公開讀取。
 3. 調整 [ax6.config](ax6.config) 的套件選項。`y` 預裝，`m` 編成獨立套件。更改必要功能時同步檢查 [驗證清單](scripts/check.py)。更新 [sources.lock](sources.lock) 時重新檢查設備樹、升級腳本、核心與套件依賴。
 4. 本機可在 x86_64 Ubuntu 24.04 以一般用戶執行英文版的編譯命令。建議預留最少 50 GiB。套件安裝步驟需要 sudo，編譯本身毋須 root。
 

@@ -41,6 +41,11 @@ else
   echo '# CONFIG_ALL_KMODS is not set' >> .config
 fi
 make defconfig
+if [[ $profile == all ]]; then
+  # Keep the board's radio stack. Avoid compiling optional drivers for
+  # unrelated Wi-Fi cards, including the incompatible ath10k SDIO variant.
+  sed -i '/^# Wireless Drivers$/,/^# end of Wireless Drivers$/s/^\(CONFIG_PACKAGE_kmod-.*\)=m$/# \1 is not set/' .config
+fi
 sed -i 's/^CONFIG_KERNEL_WERROR=y$/# CONFIG_KERNEL_WERROR is not set/' .config
 make defconfig
 mkdir -p files/etc/uci-defaults

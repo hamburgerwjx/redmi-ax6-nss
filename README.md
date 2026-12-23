@@ -10,7 +10,7 @@ An experimental ImmortalWrt build recipe for **Redmi AX6** with Qualcomm NSS, Ni
 
 1. Fork this repository, enable Actions and open **Build Redmi AX6 NSS**.
 2. Select **Run workflow** on main. Select **configure only** to preview the expanded config without compiling.
-3. Choose **all** to request all selectable kernel packages, or **selected** to limit extras to the configured modules. Unavailable modules and dependency conflicts can still limit coverage. A failed build never silently changes profiles.
+3. Choose **all** to request all selectable kernel packages except optional Wi-Fi drivers for unrelated radios, or **selected** to limit extras to the configured modules. Unavailable modules and dependency conflicts can still limit coverage. A failed build never silently changes profiles.
 4. Download the matching image and package archive from the successful run. The release switch optionally publishes a numbered prerelease from main. Workflow logs and artifacts in a public repository are public.
 
 ## Build on Linux
@@ -24,7 +24,7 @@ scripts/build.sh
 (cd dist && sha256sum --check SHA256SUMS)
 ```
 
-The dependency installer uses sudo. Only the disposable GitHub runner frees space by removing preinstalled toolchains. For a new build, move the previous work and dist directories aside. The source archive cache is separate from the build output. Pinned sources help repeat a build, but generated signing keys and timestamps can change its bytes.
+The dependency installer uses sudo. Only the disposable GitHub runner frees space by removing preinstalled toolchains. For a new build, move the previous work and dist directories aside. The pinned mac80211 SDIO variant has an incompatible ath10k API call. The build checks that this variant is disabled and that ath11k NSS remains enabled. The source archive cache is separate from the build output. Pinned sources help repeat a build, but generated signing keys and timestamps can change its bytes.
 
 ## What is included
 

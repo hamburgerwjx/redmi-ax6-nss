@@ -30,6 +30,7 @@ def validate(config, profile):
     forbidden = {"CONFIG_PACKAGE_" + p + "=y" for p in excluded}
     forbidden.update(["CONFIG_KERNEL_WERROR=y", "CONFIG_TARGET_MULTI_PROFILE=y",
                       "CONFIG_TARGET_qualcommax_ipq807x_DEVICE_redmi_ax6=y"])
+    forbidden.update({"CONFIG_PACKAGE_kmod-ath10k-sdio=" + value for value in ("m", "y")})
     if wanted - lines or forbidden & lines:
         for item in sorted(wanted - lines):
             name = item.split("=")[0]
