@@ -10,7 +10,7 @@ An experimental ImmortalWrt build recipe for **Redmi AX6** with Qualcomm NSS, Ni
 
 1. Fork this repository, enable Actions and open **Build Redmi AX6 NSS**.
 2. Select **Run workflow** on main. Select **configure only** to preview the expanded config without compiling.
-3. Keep **selected** (default) for the board, configured packages and their dependencies. **all** explicitly requests a broad archive of additional kernel modules and excludes optional drivers for unrelated Wi-Fi cards. Unavailable modules and dependency conflicts can still limit coverage. A failed build never silently changes profiles.
+3. Keep **all** (default) to build the firmware and a broad archive of additional kernel modules. This excludes optional drivers for unrelated Wi-Fi cards. Choose **selected** to build just the board packages, configured packages and their dependencies. Unavailable modules and dependency conflicts can still limit coverage. A failed build never silently changes profiles.
 4. Download the matching image and package archive from the successful run. The release switch optionally publishes a numbered prerelease from main. Workflow logs and artifacts in a public repository are public.
 
 ## Build on Linux
@@ -19,10 +19,12 @@ Use a fresh checkout on an x86_64 Ubuntu 24.04 host with a case-sensitive filesy
 
 ```sh
 scripts/dependencies.sh
-scripts/prepare.sh selected
+scripts/prepare.sh
 scripts/build.sh
 (cd dist && sha256sum --check SHA256SUMS)
 ```
+
+Running `scripts/prepare.sh` without arguments selects `all`. Use `scripts/prepare.sh selected` to skip the broad module archive.
 
 The dependency installer uses sudo. Only the disposable GitHub runner frees space by removing preinstalled toolchains. For a new build, move the previous work and dist directories aside. The pinned mac80211 SDIO variant has an incompatible ath10k API call. The build checks that this variant is disabled and that ath11k NSS remains enabled. The source archive cache is separate from the build output. Pinned sources help repeat a build, but generated signing keys and timestamps can change its bytes.
 

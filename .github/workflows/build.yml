@@ -6,8 +6,8 @@ on:
       modules:
         description: Optional kernel packages to compile
         type: choice
-        options: [selected, all]
-        default: selected
+        options: [all, selected]
+        default: all
       configure_only:
         description: Check the expanded configuration without compiling
         type: boolean

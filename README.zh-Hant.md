@@ -9,9 +9,9 @@
 ## 編譯與自訂
 
 1. Fork 後啟用 Actions，選擇 **Build Redmi AX6 NSS → Run workflow**。勾選 configure only 可先預覽最終配置。
-2. 預設的 [selected](selected.config) 僅編譯板型、配置選取的套件及其依賴。選用 `all` 會加入 [all.config](all.config) 並嘗試編譯符合依賴的核心模組，排除其他無線網卡的選用驅動。編譯前會確認有相容性問題的 ath10k SDIO 已停用且 ath11k NSS 仍啟用。實際產物以套件清單為準。只有勾選 release 才會從 main 發佈預覽版。公開倉庫的日誌和產物均可公開讀取。
+2. 預設的 [all](all.config) 會編譯固件和符合依賴的備用核心模組，排除其他無線網卡的選用驅動。選用 [selected](selected.config) 則僅編譯板型、配置選取的套件及其依賴。編譯前會確認有相容性問題的 ath10k SDIO 已停用且 ath11k NSS 仍啟用。實際產物以套件清單為準。只有勾選 release 才會從 main 發佈預覽版。公開倉庫的日誌和產物均可公開讀取。
 3. 在 [ax6.config](ax6.config) 調整兩個模式共用的預裝套件。每次執行 `all` 都會先展開 `selected`，在編譯前確認兩者的預裝套件清單一致。`y` 預裝，`m` 編成獨立套件。更改必要功能時同步檢查 [驗證清單](scripts/check.py)。更新 [sources.lock](sources.lock) 時重新檢查設備樹、升級腳本、核心與套件依賴。
-4. 本機可在 x86_64 Ubuntu 24.04 以一般用戶執行英文版的編譯命令。建議預留最少 50 GiB。套件安裝步驟需要 sudo，編譯本身毋須 root。
+4. 本機可在 x86_64 Ubuntu 24.04 以一般用戶執行英文版的編譯命令。直接執行 `scripts/prepare.sh` 預設採用 `all`，也可用 `scripts/prepare.sh selected` 切換模式。建議預留最少 50 GiB。套件安裝步驟需要 sudo，編譯本身毋須 root。
 
 ## 預裝功能
 
