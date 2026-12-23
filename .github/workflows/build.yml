@@ -67,6 +67,12 @@ jobs:
           scripts/build.sh
           (cd dist && sha256sum --check SHA256SUMS)
           cat dist/build.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Report build timings
+        if: ${{ always() && !inputs.configure_only }}
+        run: |
+          if [[ -f work/logs/timing.txt ]]; then
+            sed 's/^/    /' work/logs/timing.txt >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Upload checked outputs
         if: ${{ !inputs.configure_only }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
