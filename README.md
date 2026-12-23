@@ -4,14 +4,14 @@
 
 An experimental ImmortalWrt build recipe for **Redmi AX6** with Qualcomm NSS, Nikki, Mihomo and Tailscale. A small configuration and a list of pinned commits are enough to rebuild it. No private package server is required.
 
-**Hardware status: untested.** The only profile is `qualcommax/ipq807x` → `redmi_ax6-stock` (board ID `redmi,ax6-stock`). The intended installation uses a single expanded 102.25 MiB rootfs and a compatible bootloader. The word “stock” in the profile name does not establish compatibility. Never use this recipe for AX6S, AX6000, another layout or first installation from OEM firmware.
+**Hardware status: untested.** The only profile is `qualcommax/ipq807x` → `redmi_ax6-stock` (board ID `redmi,ax6-stock`). Check that your bootloader, UBI layout and available rootfs space match this profile. The upstream board uses a partition map supplied by the device. A matching model name alone is insufficient. Never use this recipe for AX6S, AX6000, another layout or first installation from OEM firmware.
 
 ## Build on GitHub
 
 1. Fork this repository, enable Actions and open **Build Redmi AX6 NSS**.
 2. Select **Run workflow** on main. Select **configure only** to preview the expanded config without compiling.
 3. Choose **all** to request all selectable kernel packages, or **selected** to limit extras to the configured modules. Unavailable modules and dependency conflicts can still limit coverage. A failed build never silently changes profiles.
-4. Download the matching image and package archive from the successful run. The release switch optionally publishes a numbered prerelease from main. Leave it off for private testing in your own private copy. Workflow logs and artifacts in a public repository are public.
+4. Download the matching image and package archive from the successful run. The release switch optionally publishes a numbered prerelease from main. Workflow logs and artifacts in a public repository are public.
 
 ## Build on Linux
 
@@ -31,7 +31,9 @@ The dependency installer uses sudo. Only the disposable GitHub runner frees spac
 - Qualcomm NSS firmware, datapath, ECM, ath11k NSS support, firewall4, dnsmasq-full and zram.
 - Nikki with the stable Mihomo core, TPROXY and TUN dependencies. Supply your own profiles and access controls locally. Nikki is initially disabled.
 - Tailscale with a LuCI page, WireGuard tools and LuCI support. No account, exit node, subnet routes or public proxy are provisioned.
-- LuCI, ubus and rpcd modules for monitoring. Install your own least-privilege ACL and user locally. The backup list includes the Home Assistant ACL path and Tailscale state. Protect backups as secrets.
+- LuCI, ubus and rpcd modules. Access policies and service credentials are site-specific and must stay outside this repository.
+
+### Customization
 
 Edit [ax6.config](ax6.config) to change packages. At the package level, `y` puts a package into the image and `m` requests a separate package. Update [sources.lock](sources.lock) deliberately. Review the pinned board DTS, upgrade script, kernel version and package dependencies when changing sources. The validation list in [check.py](scripts/check.py) defines required features.
 
@@ -42,7 +44,7 @@ Edit [ax6.config](ax6.config) to change packages. At the package level, `y` puts
 - For extra kernel modules, extract the archive on your computer, copy the matching signed APKs and dependencies to temporary storage on the router and install them together with `apk add /tmp/<package>.apk` using actual filenames. Never mix builds, reuse old IPKs or bypass dependency checks.
 - A verified build checks the profile, image metadata, archive structure, manifest and an optional module. The 90 MiB limit is a conservative filter. It cannot validate NAND geometry, free UBI blocks, bootloader compatibility, wireless performance or working NSS acceleration.
 - Before flashing, inspect `ubus call system board`, `cat /proc/mtd`, the boot environment and `sysupgrade -l`. Save an encrypted backup, previous image and tested wired recovery procedure. Use `sysupgrade -T /tmp/<image>.bin` with the actual image name. Stop on any mismatch. Do not force an upgrade or assume dual-slot rollback.
-- For the first migration, restore reviewed settings selectively. Test LAN, WAN, Wi-Fi, DNS and management access before routing one test device through Nikki. Keep extra firewall flow offloading disabled while testing NSS. Verify backup coverage and reinstall manually added packages on later upgrades.
+- Hardware checks include Ethernet, both Wi-Fi bands, DHCP, DNS and NSS counters. Avoid combining independent flow offload engines. Software package checks alone cannot establish acceleration.
 
 ## Credits and licensing
 

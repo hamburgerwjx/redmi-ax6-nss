@@ -43,8 +43,7 @@ fi
 make defconfig
 sed -i 's/^CONFIG_KERNEL_WERROR=y$/# CONFIG_KERNEL_WERROR is not set/' .config
 make defconfig
-mkdir -p files/lib/upgrade/keep.d files/etc/uci-defaults
-printf '%s\n' /usr/share/rpcd/acl.d/homeassistant.json /etc/tailscale/ > files/lib/upgrade/keep.d/ax6
+mkdir -p files/etc/uci-defaults
 # Nikki has no matching directory on the official mirror. Keep distribution
 # userspace indexes, but exclude target/kernel feeds built against a different ABI.
 cat > files/etc/uci-defaults/zz-ax6-feeds <<'END'
