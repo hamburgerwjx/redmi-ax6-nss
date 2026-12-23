@@ -10,7 +10,7 @@ An experimental ImmortalWrt build recipe for **Redmi AX6** with Qualcomm NSS, Ni
 
 1. Fork this repository, enable Actions and open **Build Redmi AX6 NSS**.
 2. Select **Run workflow** on main. Select **configure only** to preview the expanded config without compiling.
-3. Choose **all** to request all selectable kernel packages except optional Wi-Fi drivers for unrelated radios, or **selected** to limit extras to the configured modules. Unavailable modules and dependency conflicts can still limit coverage. A failed build never silently changes profiles.
+3. Keep **selected** (default) for the board, configured packages and their dependencies. **all** explicitly requests a broad archive of additional kernel modules and excludes optional drivers for unrelated Wi-Fi cards. Unavailable modules and dependency conflicts can still limit coverage. A failed build never silently changes profiles.
 4. Download the matching image and package archive from the successful run. The release switch optionally publishes a numbered prerelease from main. Workflow logs and artifacts in a public repository are public.
 
 ## Build on Linux
@@ -19,7 +19,7 @@ Use a fresh checkout on an x86_64 Ubuntu 24.04 host with a case-sensitive filesy
 
 ```sh
 scripts/dependencies.sh
-scripts/prepare.sh all
+scripts/prepare.sh selected
 scripts/build.sh
 (cd dist && sha256sum --check SHA256SUMS)
 ```
@@ -35,14 +35,14 @@ The dependency installer uses sudo. Only the disposable GitHub runner frees spac
 
 ### Customization
 
-Edit [ax6.config](ax6.config) to change packages. At the package level, `y` puts a package into the image and `m` requests a separate package. Update [sources.lock](sources.lock) deliberately. Review the pinned board DTS, upgrade script, kernel version and package dependencies when changing sources. The validation list in [check.py](scripts/check.py) defines required features.
+Edit [ax6.config](ax6.config) to change packages. The optional [all.config](all.config) is applied only for the all profile. At the package level, `y` puts a package into the image and `m` requests a separate package. Update [sources.lock](sources.lock) deliberately. Review the pinned board DTS, upgrade script, kernel version and package dependencies when changing sources. The validation list in [check.py](scripts/check.py) defines required features.
 
 ## Packages and upgrades
 
 - Verify **SHA256SUMS** before using the files. Keep the image together with its manifest, source lock, build metadata, expanded config and **packages.tar.gz**. Check **packages.txt** for the exact package inventory.
 - This recipe uses APK. Keep signature verification enabled. The official rolling userspace feeds may move ahead of this build. Review dependencies before installation. The first-boot script removes target-specific and unofficial Nikki indexes from the generated feed list.
 - For extra kernel modules, extract the archive on your computer, copy the matching signed APKs and dependencies to temporary storage on the router and install them together with `apk add /tmp/<package>.apk` using actual filenames. Never mix builds, reuse old IPKs or bypass dependency checks.
-- A verified build checks the profile, image metadata, archive structure, manifest and an optional module. The 90 MiB limit is a conservative filter. It cannot validate NAND geometry, free UBI blocks, bootloader compatibility, wireless performance or working NSS acceleration.
+- A verified build checks the profile, image metadata, archive structure, manifest and, for the all profile, an optional module. The 90 MiB limit is a conservative filter. It cannot validate NAND geometry, free UBI blocks, bootloader compatibility, wireless performance or working NSS acceleration.
 - Before flashing, inspect `ubus call system board`, `cat /proc/mtd`, the boot environment and `sysupgrade -l`. Save an encrypted backup, previous image and tested wired recovery procedure. Use `sysupgrade -T /tmp/<image>.bin` with the actual image name. Stop on any mismatch. Do not force an upgrade or assume dual-slot rollback.
 - Hardware checks include Ethernet, both Wi-Fi bands, DHCP, DNS and NSS counters. Avoid combining independent flow offload engines. Software package checks alone cannot establish acceleration.
 

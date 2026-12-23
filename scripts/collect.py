@@ -32,7 +32,8 @@ def check_manifest(text):
 
 
 def main():
-    validate((tree / ".config").read_text(), (logs / "profile.txt").read_text().strip())
+    profile = (logs / "profile.txt").read_text().strip()
+    validate((tree / ".config").read_text(), profile)
     image = single(target.glob("*-redmi_ax6-stock-squashfs-sysupgrade.bin"))
     if not 1024**2 < image.stat().st_size < 90 * 1024**2:
         raise SystemExit("Image outside the recipe's size limits. Verify the NAND layout.")
@@ -51,12 +52,14 @@ def main():
     files = sorted(p for p in (tree / "bin").rglob("*.apk")
                    if p.is_file() and not p.is_symlink())
     modules = [p for p in files if p.name.startswith("kmod-")]
-    if not any(p.name.startswith("kmod-veth-") for p in modules):
+    if profile == "all" and not any(p.name.startswith("kmod-veth-") for p in modules):
         raise SystemExit("No matching optional kmod-veth package")
     output.mkdir()
     for file in [image, manifest, meta, root / "sources.lock", root / "ax6.config",
                  logs / "diffconfig.txt", logs / "expanded.config", logs / "profile.txt"]:
         shutil.copyfile(file, output / file.name)
+    if profile == "all":
+        shutil.copyfile(root / "all.config", output / "all.config")
     for file in target.glob("*.buildinfo"):
         shutil.copyfile(file, output / file.name)
     with tarfile.open(output / "packages.tar.gz", "w:gz", compresslevel=1) as archive:

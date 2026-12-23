@@ -3,7 +3,7 @@ set -euo pipefail
 export LC_ALL=C
 cd "$(dirname "$0")/.."
 root=$PWD
-profile=${1:-all}
+profile=${1:-selected}
 case "$profile" in all|selected) ;; *) exit 2;; esac
 mkdir -p work/logs
 if [[ -e work/tree ]]; then
@@ -36,7 +36,7 @@ if [[ -L package/feeds/nikki/mihomo-alpha ]]; then
 fi
 cp "$root/ax6.config" .config
 if [[ $profile == all ]]; then
-  echo CONFIG_ALL_KMODS=y >> .config
+  cat "$root/all.config" >> .config
 else
   echo '# CONFIG_ALL_KMODS is not set' >> .config
 fi
