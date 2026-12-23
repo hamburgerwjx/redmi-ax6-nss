@@ -58,8 +58,7 @@ def main():
     for file in [image, manifest, meta, root / "sources.lock", root / "ax6.config",
                  logs / "diffconfig.txt", logs / "expanded.config", logs / "profile.txt"]:
         shutil.copyfile(file, output / file.name)
-    if profile == "all":
-        shutil.copyfile(root / "all.config", output / "all.config")
+    shutil.copyfile(root / f"{profile}.config", output / f"{profile}.config")
     for file in target.glob("*.buildinfo"):
         shutil.copyfile(file, output / file.name)
     with tarfile.open(output / "packages.tar.gz", "w:gz", compresslevel=1) as archive:

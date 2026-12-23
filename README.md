@@ -10,7 +10,7 @@ An experimental ImmortalWrt build recipe for **Redmi AX6** with Qualcomm NSS, Ni
 
 1. Fork this repository, enable Actions and open **Build Redmi AX6 NSS**.
 2. Select **Run workflow** on main. Select **configure only** to preview the expanded config without compiling.
-3. Keep **selected** (default) for the board, configured packages and their dependencies. **all** explicitly requests a broad archive of additional kernel modules and excludes optional drivers for unrelated Wi-Fi cards. Unavailable modules and dependency conflicts can still limit coverage. A failed build never silently changes profiles.
+3. Choose **selected** for the board, configured packages and their dependencies. **all** (default) explicitly requests a broad archive of additional kernel modules and excludes optional drivers for unrelated Wi-Fi cards. Unavailable modules and dependency conflicts can still limit coverage. A failed build never silently changes profiles.
 4. Download the matching image and package archive from the successful run. The release switch optionally publishes a numbered prerelease from main. Workflow logs and artifacts in a public repository are public.
 
 ## Build on Linux
@@ -19,7 +19,7 @@ Use a fresh checkout on an x86_64 Ubuntu 24.04 host with a case-sensitive filesy
 
 ```sh
 scripts/dependencies.sh
-scripts/prepare.sh selected
+scripts/prepare.sh all
 scripts/build.sh
 (cd dist && sha256sum --check SHA256SUMS)
 ```
@@ -35,7 +35,7 @@ The dependency installer uses sudo. Only the disposable GitHub runner frees spac
 
 ### Customization
 
-Edit [ax6.config](ax6.config) to change packages. The optional [all.config](all.config) is applied only for the all profile. At the package level, `y` puts a package into the image and `m` requests a separate package. Update [sources.lock](sources.lock) deliberately. Review the pinned board DTS, upgrade script, kernel version and package dependencies when changing sources. The validation list in [check.py](scripts/check.py) defines required features.
+Edit [ax6.config](ax6.config) to change packages. The chosen profile adds [all.config](all.config) or [selected.config](selected.config). At the package level, `y` puts a package into the image and `m` requests a separate package. Update [sources.lock](sources.lock) deliberately. Review the pinned board DTS, upgrade script, kernel version and package dependencies when changing sources. The validation list in [check.py](scripts/check.py) defines required features.
 
 ## Packages and upgrades
 
