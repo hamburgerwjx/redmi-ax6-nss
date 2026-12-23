@@ -34,6 +34,11 @@ done < "$root/sources.lock"
 if [[ -L package/feeds/nikki/mihomo-alpha ]]; then
   unlink package/feeds/nikki/mihomo-alpha
 fi
+# Resolve the target alone before applying the recipe, using identical feeds.
+grep -E '^CONFIG_TARGET_qualcommax(_ipq807x(_DEVICE_redmi_ax6-stock)?)?=y$' "$root/ax6.config" > .config
+test "$(wc -l < .config)" -eq 3
+make defconfig
+cp .config ../logs/board-default.config
 cp "$root/ax6.config" .config
 cat "$root/$profile.config" >> .config
 if [[ $profile == selected ]]; then
@@ -61,3 +66,4 @@ chmod 0755 files/etc/uci-defaults/zz-ax6-feeds
 cp .config ../logs/expanded.config
 echo "$profile" > ../logs/profile.txt
 python3 "$root/scripts/check.py" "$profile"
+python3 "$root/scripts/compare.py"

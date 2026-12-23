@@ -18,7 +18,12 @@
 - Qualcomm NSS、ECM、ath11k NSS、firewall4、dnsmasq-full、zram。
 - Nikki、穩定版 Mihomo 及 TUN、TPROXY 依賴。Nikki 預設停用，自行在本地配置訂閱和存取權限。
 - Tailscale 及 LuCI 管理頁、WireGuard 工具。未配置登入、出口節點、子網路由或公網代理。
+- 兩個模式均包含 QCA 多播監聽（`kmod-qca-mcs`）及 PPP over L2TP 核心支援（`kmod-pppol2tp`）。啟用 L2TP 服務仍需額外軟件及設定。
 - LuCI、ubus 和 rpcd 組件。請將設備的存取規則與登入資料保留在本地。
+
+## 比較板型預設套件
+
+只執行 configure only 也可以下載 `config-*` 產物。`board-default.config` 使用相同版本的源碼和套件源，僅選取 AX6 板型。可對照板型預設的 `packages-default.txt` 和所選模式的 `packages-profile.txt`，或直接查閱新增的 `packages-added.txt` 和移除的 `packages-removed.txt`。清單列出展開依賴後標為 `y` 的套件。映像實際預裝內容以編譯後的 manifest 為準。
 
 ## 套件及升級
 

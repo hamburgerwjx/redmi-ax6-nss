@@ -31,7 +31,12 @@ The dependency installer uses sudo. Only the disposable GitHub runner frees spac
 - Qualcomm NSS firmware, datapath, ECM, ath11k NSS support, firewall4, dnsmasq-full and zram.
 - Nikki with the stable Mihomo core, TPROXY and TUN dependencies. Supply your own profiles and access controls locally. Nikki is initially disabled.
 - Tailscale with a LuCI page, WireGuard tools and LuCI support. No account, exit node, subnet routes or public proxy are provisioned.
+- Both profiles include QCA multicast snooping (`kmod-qca-mcs`) and PPP over L2TP kernel support (`kmod-pppol2tp`). An L2TP service requires additional software and configuration.
 - LuCI, ubus and rpcd modules. Access policies and service credentials are site-specific and must stay outside this repository.
+
+### Compare with board defaults
+
+Download the `config-*` artifact even on a configure-only run. `board-default.config` resolves just the AX6 target with the same pinned sources and feeds. Compare `packages-default.txt` with `packages-profile.txt`, or read `packages-added.txt` and `packages-removed.txt` for the differences. These lists cover package selections marked `y` after dependency resolution. Check the built image's manifest for the final installed packages.
 
 ### Customization
 

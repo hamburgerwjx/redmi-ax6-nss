@@ -47,6 +47,8 @@ jobs:
           name: config-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             work/logs/expanded.config
+            work/logs/board-default.config
+            work/logs/packages-*.txt
             work/logs/diffconfig.txt
             work/logs/profile.txt
           if-no-files-found: warn
