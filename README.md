@@ -31,7 +31,7 @@ The dependency installer uses sudo. Only the disposable GitHub runner frees spac
 - Qualcomm NSS firmware, datapath, ECM, ath11k NSS support, firewall4, dnsmasq-full and zram.
 - Nikki with the stable Mihomo core, TPROXY and TUN dependencies. Supply your own profiles and access controls locally. Nikki is initially disabled.
 - Tailscale with a LuCI page, WireGuard tools and LuCI support. No account, exit node, subnet routes or public proxy are provisioned.
-- Both profiles include QCA multicast snooping (`kmod-qca-mcs`) and PPP over L2TP kernel support (`kmod-pppol2tp`). An L2TP service requires additional software and configuration.
+- Both profiles include kernel TLS (`kmod-tls`), QCA multicast snooping (`kmod-qca-mcs`) and PPP over L2TP kernel support (`kmod-pppol2tp`). An L2TP service requires additional software and configuration.
 - LuCI, ubus and rpcd modules. Access policies and service credentials are site-specific and must stay outside this repository.
 
 ### Compare with board defaults
@@ -40,7 +40,7 @@ Download the `config-*` artifact even on a configure-only run. `board-default.co
 
 ### Customization
 
-Edit [ax6.config](ax6.config) to change packages. The chosen profile adds [all.config](all.config) or [selected.config](selected.config). At the package level, `y` puts a package into the image and `m` requests a separate package. Update [sources.lock](sources.lock) deliberately. Review the pinned board DTS, upgrade script, kernel version and package dependencies when changing sources. The validation list in [check.py](scripts/check.py) defines required features.
+Edit [ax6.config](ax6.config) to change preinstalled packages for both profiles. Each `all` run also resolves `selected` and checks that both select the same image packages before compiling. The chosen profile adds [all.config](all.config) or [selected.config](selected.config). At the package level, `y` puts a package into the image and `m` requests a separate package. Update [sources.lock](sources.lock) deliberately. Review the pinned board DTS, upgrade script, kernel version and package dependencies when changing sources. The validation list in [check.py](scripts/check.py) defines required features.
 
 ## Packages and upgrades
 

@@ -10,7 +10,7 @@
 
 1. Fork 後啟用 Actions，選擇 **Build Redmi AX6 NSS → Run workflow**。勾選 configure only 可先預覽最終配置。
 2. 預設的 [selected](selected.config) 僅編譯板型、配置選取的套件及其依賴。選用 `all` 會加入 [all.config](all.config) 並嘗試編譯符合依賴的核心模組，排除其他無線網卡的選用驅動。編譯前會確認有相容性問題的 ath10k SDIO 已停用且 ath11k NSS 仍啟用。實際產物以套件清單為準。只有勾選 release 才會從 main 發佈預覽版。公開倉庫的日誌和產物均可公開讀取。
-3. 調整 [ax6.config](ax6.config) 的套件選項。`y` 預裝，`m` 編成獨立套件。更改必要功能時同步檢查 [驗證清單](scripts/check.py)。更新 [sources.lock](sources.lock) 時重新檢查設備樹、升級腳本、核心與套件依賴。
+3. 在 [ax6.config](ax6.config) 調整兩個模式共用的預裝套件。每次執行 `all` 都會先展開 `selected`，在編譯前確認兩者的預裝套件清單一致。`y` 預裝，`m` 編成獨立套件。更改必要功能時同步檢查 [驗證清單](scripts/check.py)。更新 [sources.lock](sources.lock) 時重新檢查設備樹、升級腳本、核心與套件依賴。
 4. 本機可在 x86_64 Ubuntu 24.04 以一般用戶執行英文版的編譯命令。建議預留最少 50 GiB。套件安裝步驟需要 sudo，編譯本身毋須 root。
 
 ## 預裝功能
@@ -18,7 +18,7 @@
 - Qualcomm NSS、ECM、ath11k NSS、firewall4、dnsmasq-full、zram。
 - Nikki、穩定版 Mihomo 及 TUN、TPROXY 依賴。Nikki 預設停用，自行在本地配置訂閱和存取權限。
 - Tailscale 及 LuCI 管理頁、WireGuard 工具。未配置登入、出口節點、子網路由或公網代理。
-- 兩個模式均包含 QCA 多播監聽（`kmod-qca-mcs`）及 PPP over L2TP 核心支援（`kmod-pppol2tp`）。啟用 L2TP 服務仍需額外軟件及設定。
+- 兩個模式均包含核心 TLS（`kmod-tls`）、QCA 多播監聽（`kmod-qca-mcs`）及 PPP over L2TP 核心支援（`kmod-pppol2tp`）。啟用 L2TP 服務仍需額外軟件及設定。
 - LuCI、ubus 和 rpcd 組件。請將設備的存取規則與登入資料保留在本地。
 
 ## 比較板型預設套件

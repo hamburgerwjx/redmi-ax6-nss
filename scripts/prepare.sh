@@ -39,19 +39,28 @@ grep -E '^CONFIG_TARGET_qualcommax(_ipq807x(_DEVICE_redmi_ax6-stock)?)?=y$' "$ro
 test "$(wc -l < .config)" -eq 3
 make defconfig
 cp .config ../logs/board-default.config
-cp "$root/ax6.config" .config
-cat "$root/$profile.config" >> .config
-if [[ $profile == selected ]]; then
-  echo '# CONFIG_ALL_KMODS is not set' >> .config
-fi
-make defconfig
+resolve_profile() {
+  local profile=$1
+  cp "$root/ax6.config" .config
+  cat "$root/$profile.config" >> .config
+  if [[ $profile == selected ]]; then
+    echo '# CONFIG_ALL_KMODS is not set' >> .config
+  fi
+  make defconfig
+  if [[ $profile == all ]]; then
+    # Keep the board's radio stack. Avoid compiling optional drivers for
+    # unrelated Wi-Fi cards, including the incompatible ath10k SDIO variant.
+    sed -i '/^# Wireless Drivers$/,/^# end of Wireless Drivers$/s/^\(CONFIG_PACKAGE_kmod-.*\)=m$/# \1 is not set/' .config
+  fi
+  sed -i 's/^CONFIG_KERNEL_WERROR=y$/# CONFIG_KERNEL_WERROR is not set/' .config
+  make defconfig
+}
+
+resolve_profile selected
 if [[ $profile == all ]]; then
-  # Keep the board's radio stack. Avoid compiling optional drivers for
-  # unrelated Wi-Fi cards, including the incompatible ath10k SDIO variant.
-  sed -i '/^# Wireless Drivers$/,/^# end of Wireless Drivers$/s/^\(CONFIG_PACKAGE_kmod-.*\)=m$/# \1 is not set/' .config
+  cp .config ../logs/selected.config
+  resolve_profile all
 fi
-sed -i 's/^CONFIG_KERNEL_WERROR=y$/# CONFIG_KERNEL_WERROR is not set/' .config
-make defconfig
 mkdir -p files/etc/uci-defaults
 # Nikki has no matching directory on the official mirror. Keep distribution
 # userspace indexes, but exclude target/kernel feeds built against a different ABI.

@@ -5,7 +5,7 @@ import sys
 required = """
 apk-openssl openwrt-keyring dnsmasq-full ip-full firewall4
 kmod-qca-nss-drv kmod-qca-nss-ecm kmod-qca-nss-dp kmod-qca-ssdk nss-firmware
-kmod-qca-mcs kmod-pppol2tp
+kmod-qca-mcs kmod-pppol2tp kmod-tls
 kmod-bonding kmod-qca-nss-drv-bridge-mgr kmod-qca-nss-drv-pppoe kmod-qca-nss-drv-vlan-mgr
 kmod-ath11k-ahb ath11k-firmware-ipq8074-ddwrt ipq-wifi-redmi_ax6 uboot-envtools
 nikki luci-app-nikki mihomo-meta yq kmod-inet-diag kmod-nft-socket kmod-nft-tproxy
@@ -25,7 +25,7 @@ def validate(config, profile):
              "TARGET_ROOTFS_SQUASHFS", "ATH11K_NSS_SUPPORT", "SIGNED_PACKAGES",
              "SIGN_EACH_PACKAGE", "NSS_DRV_WIFIOFFLOAD_ENABLE"]
     if profile == "all":
-        flags.extend(["ALL_KMODS", "PACKAGE_kmod-tls"])
+        flags.append("ALL_KMODS")
     wanted = {"CONFIG_" + key + "=y" for key in flags}
     wanted.update("CONFIG_PACKAGE_" + p + "=y" for p in required)
     forbidden = {"CONFIG_PACKAGE_" + p + "=y" for p in excluded}

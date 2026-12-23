@@ -23,3 +23,10 @@ for label, names in (("default", board), ("profile", profile),
                      ("added", profile - board), ("removed", board - profile)):
     (logs / f"packages-{label}.txt").write_text("".join(name + "\n" for name in sorted(names)))
     print(label, len(names), "packages including", sum(p.startswith("kmod-") for p in names), "kmods")
+
+if (logs / "profile.txt").read_text().strip() == "all":
+    selected = packages("selected.config")
+    if selected != profile:
+        raise SystemExit(f"Image packages differ. Only selected: {sorted(selected - profile)}. "
+                         f"Only all: {sorted(profile - selected)}")
+    print(f"Both profiles select the same {len(profile)} image packages.")
