@@ -24,6 +24,7 @@ while read -r name rev url; do
     printf 'src-git %s %s^%s\n' "$name" "$url" "$rev" >> feeds.conf
   fi
 done < "$root/sources.lock"
+python3 "$root/scripts/wifi.py"
 ./scripts/feeds update -a
 while read -r name rev url; do
   [[ $name == source ]] && continue

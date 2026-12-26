@@ -7,7 +7,7 @@ apk-openssl openwrt-keyring dnsmasq-full ip-full firewall4
 kmod-qca-nss-drv kmod-qca-nss-ecm kmod-qca-nss-dp kmod-qca-ssdk nss-firmware
 kmod-qca-mcs kmod-pppol2tp kmod-tls
 kmod-bonding kmod-qca-nss-drv-bridge-mgr kmod-qca-nss-drv-pppoe kmod-qca-nss-drv-vlan-mgr
-kmod-ath11k-ahb ath11k-firmware-ipq8074-ddwrt ipq-wifi-redmi_ax6 uboot-envtools
+kmod-ath11k-ahb ath11k-firmware-ipq8074-ddwrt ipq-wifi-redmi_ax6 uboot-envtools wifi-scripts
 nikki luci-app-nikki mihomo-meta yq kmod-inet-diag kmod-nft-socket kmod-nft-tproxy
 kmod-tun kmod-dummy kmod-wireguard wireguard-tools luci-proto-wireguard
 tailscale luci-app-tailscale-community luci-app-package-manager

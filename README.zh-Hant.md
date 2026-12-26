@@ -6,6 +6,12 @@
 
 **尚未實機驗證。** 僅適用於 `qualcommax/ipq807x` 的 `redmi_ax6-stock`，板型 ID 為 `redmi,ax6-stock`。上游設備樹使用裝置提供的分區表。請核對引導器、UBI 布局和 rootfs 可用空間，不能只按機型或檔名判斷相容性。請勿用於 AX6S、AX6000、其他分區配置或從原廠固件首次刷機。
 
+## 首次使用有線網絡登入
+
+兩個模式在乾淨安裝時均會停用新建的 Wi-Fi 存取點，且不預設無線密碼。用網線連接 LAN 埠，透過 DHCP 取得位址，開啟路由器管理頁（通常是 `http://192.168.1.1`）。先設定 root 密碼，再為各頻段設定所在地區、SSID、加密方式及專用密碼，最後啟用 Wi-Fi。
+
+[編譯腳本](scripts/wifi.py) 會調整鎖定版本的 `wifi-scripts` 內的新介面範本，保留上游辨識到的既有無線設定。升級後請核對兩個頻段。若另行安裝上游原版 `wifi-scripts`，日後新建介面時可能恢復上游預設。編譯完成後會檢查最終 SquashFS 映像中的無線設定產生程式。
+
 ## 編譯與自訂
 
 1. Fork 後啟用 Actions，選擇 **Build Redmi AX6 NSS → Run workflow**。勾選 configure only 可先預覽最終配置。

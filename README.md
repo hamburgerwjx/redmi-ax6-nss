@@ -6,6 +6,12 @@ An experimental ImmortalWrt build recipe for **Redmi AX6** with Qualcomm NSS, Ni
 
 **Hardware status: untested.** The only profile is `qualcommax/ipq807x` → `redmi_ax6-stock` (board ID `redmi,ax6-stock`). Check that your bootloader, UBI layout and available rootfs space match this profile. The upstream board uses a partition map supplied by the device. A matching model name alone is insufficient. Never use this recipe for AX6S, AX6000, another layout or first installation from OEM firmware.
 
+## First login over Ethernet
+
+On a clean installation, both profiles generate disabled Wi-Fi access points without a preset key. Connect to a LAN port with Ethernet, use DHCP and open the router's LAN address (normally `http://192.168.1.1`). Set the root password, then configure the country, SSID, encryption and a unique key for each band before enabling Wi-Fi.
+
+The [build script](scripts/wifi.py) changes the new-interface template in the pinned `wifi-scripts` source. It leaves recognized radios with saved settings alone. Check both bands after an upgrade. Reinstalling an unmodified upstream `wifi-scripts` package can restore its defaults for newly discovered interfaces. The build verifies the generator inside the final SquashFS image.
+
 ## Build on GitHub
 
 1. Fork this repository, enable Actions and open **Build Redmi AX6 NSS**.

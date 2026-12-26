@@ -7,4 +7,4 @@ sudo apt-get -y -q install build-essential clang llvm lld libelf-dev flex bison 
   python3-setuptools rsync swig unzip zlib1g-dev file wget curl patch subversion \
   libpython3-dev python3-pyelftools libgmp-dev libmpc-dev libmpfr-dev gperf \
   libtool autoconf automake bzip2 gzip xsltproc zstd libzstd-dev python3-venv \
-  liblzma-dev libreadline-dev libxml2-utils device-tree-compiler jq
+  liblzma-dev libreadline-dev libxml2-utils device-tree-compiler jq squashfs-tools

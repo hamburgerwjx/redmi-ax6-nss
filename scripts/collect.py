@@ -7,6 +7,7 @@ import tarfile
 from pathlib import Path
 
 from check import required, excluded, validate
+from wifi import check_image
 
 root = Path(__file__).resolve().parents[1]
 tree = root / "work/tree"
@@ -42,6 +43,9 @@ def main():
             entry = single(m for m in archive if m.name.endswith("/" + part))
             if not entry.isfile() or not entry.size:
                 raise SystemExit(f"Empty {part}")
+            if part == "root":
+                with archive.extractfile(entry) as rootfs:
+                    check_image(rootfs, tree)
     meta = logs / "metadata.json"
     subprocess.run([tree / "staging_dir/host/bin/fwtool", "-i", meta, image], check=True)
     info = json.loads(meta.read_text())
